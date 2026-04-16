@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Game Zone 🎮</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+#gameArea {
+    width: 400px;
+    height: 400px;
+    background: white;
+    margin: 20px auto;
+    position: relative;
+    border-radius: 10px;
+}
+
+.box {
+    width: 50px;
+    height: 50px;
+    background: red;
+    position: absolute;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#score {
+    font-size: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    background: #ff9800;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Catch the Box Game</h1>
+<p>Click the moving box as fast as you can!</p>
+
+<div id="score">Score: 0</div>
+<button onclick="startGame()">Start Game</button>
+
+<div id="gameArea"></div>
+
+<script>
+let score = 0;
+let gameInterval;
+
+function startGame() {
+    score = 0;
+    document.getElementById("score").innerText = "Score: " + score;
+    moveBox();
+    gameInterval = setInterval(moveBox, 1000);
+}
+
+function moveBox() {
+    const gameArea = document.getElementById("gameArea");
+    gameArea.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.classList.add("box");
+
+    const x = Math.random() * 350;
+    const y = Math.random() * 350;
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+
+    box.onclick = function() {
+        score++;
+        document.getElementById("score").innerText = "Score: " + score;
+    };
+
+    gameArea.appendChild(box);
+}
+</script>
+
+</body>
+</html>
